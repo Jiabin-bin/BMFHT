@@ -144,33 +144,8 @@ youlai-nest/
 | 🔗 Apifox 接口文档 | [apifox.com](https://www.apifox.cn/apidoc/shared-195e783f-4d85-4235-a038-eec696de4ea5) |
 | 🔗 本地接口文档 | [localhost:8000/api-docs](http://localhost:8000/api-docs) |
 
-## 参与贡献
-
-欢迎提交 Issue 和 Pull Request！详见 [贡献指南](https://www.youlai.tech/faq/help)。
-
-## 开源协议
-
-本项目基于 [Apache License 2.0](LICENSE) 开源，可免费用于商业项目。
-
----
-
-<table align="center">
-  <tr>
-    <td align="center">
-      <img src="./docs/images/qr/wechat-offical.png" height="180" alt="公众号「有来技术」"><br>
-      <sub>公众号「有来技术」</sub>
-    </td>
-    <td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
-    <td align="center">
-      <img src="./docs/images/qr/wechat-mp.jpg" height="180" alt="小程序「有来技术」"><br>
-      <sub>小程序「有来技术」</sub>
-    </td>
-    <td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
-    <td align="center">
-      <img src="./docs/images/qr/wechat-personal.png" height="180" alt="添加作者微信"><br>
-      <sub>添加作者微信</sub>
-    </td>
-  </tr>
-</table>
-
-<p align="center"><em>技术交流 · 问题反馈 · 商务合作</em></p>
+## 初始化数据库
+```CREATE DATABASE IF NOT EXISTS BMFGL CHARACTER SET utf8mb4 DEFAULT COLLATE utf8mb4_unicode_ci;```
+```USE BMFGL;```
+导入数据库
+```mysql -u root -p123456 < .\sql\mysql\bmf.sql``` 用户密码选自己的
