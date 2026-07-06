@@ -12,18 +12,96 @@ import type { Redis } from "ioredis";
  */
 @Injectable()
 export class RedisService {
-  private readonly client: Redis;
+  private readonly client: Redis | any;
   private readonly logger = new Logger(RedisService.name);
+  private readonly memoryStore = new Map<string, { value: string; expiresAt?: number }>();
+  private readonly hashStore = new Map<string, Map<string, string>>();
 
   constructor(private redisService: LiaoliaRedisService) {
-    this.client = this.redisService.getOrThrow();
+    this.client =
+      process.env.REDIS_DISABLED === "true" ? this.createMemoryClient() : this.redisService.getOrThrow();
   }
 
   /**
    * 获取原生 Redis 客户端（用于特殊操作如 incr/expire）
    */
-  getClient(): Redis {
+  getClient(): Redis | any {
     return this.client;
+  }
+
+  private createMemoryClient() {
+    const cleanup = (key: string) => {
+      const item = this.memoryStore.get(key);
+      if (item?.expiresAt && item.expiresAt <= Date.now()) {
+        this.memoryStore.delete(key);
+      }
+    };
+
+    return {
+      set: async (key: string, value: string) => {
+        this.memoryStore.set(key, { value });
+        return "OK";
+      },
+      setex: async (key: string, ttl: number, value: string) => {
+        this.memoryStore.set(key, { value, expiresAt: Date.now() + ttl * 1000 });
+        return "OK";
+      },
+      get: async (key: string) => {
+        cleanup(key);
+        return this.memoryStore.get(key)?.value ?? null;
+      },
+      del: async (...keys: string[]) => {
+        let count = 0;
+        for (const key of keys) {
+          if (this.memoryStore.delete(key)) count++;
+          if (this.hashStore.delete(key)) count++;
+        }
+        return count;
+      },
+      keys: async (pattern: string) => {
+        const regexp = new RegExp(`^${pattern.replace(/\*/g, ".*")}$`);
+        return [...this.memoryStore.keys()].filter((key) => {
+          cleanup(key);
+          return regexp.test(key) && this.memoryStore.has(key);
+        });
+      },
+      exists: async (key: string) => {
+        cleanup(key);
+        return this.memoryStore.has(key) ? 1 : 0;
+      },
+      incr: async (key: string) => {
+        cleanup(key);
+        const current = Number(this.memoryStore.get(key)?.value ?? "0") + 1;
+        this.memoryStore.set(key, { value: String(current), expiresAt: this.memoryStore.get(key)?.expiresAt });
+        return current;
+      },
+      expire: async (key: string, ttl: number) => {
+        const item = this.memoryStore.get(key);
+        if (!item) return 0;
+        item.expiresAt = Date.now() + ttl * 1000;
+        return 1;
+      },
+      hset: async (key: string, field: string, value: string) => {
+        if (!this.hashStore.has(key)) this.hashStore.set(key, new Map());
+        this.hashStore.get(key)!.set(field, value);
+        return 1;
+      },
+      hget: async (key: string, field: string) => this.hashStore.get(key)?.get(field) ?? null,
+      hdel: async (key: string, ...fields: string[]) => {
+        const hash = this.hashStore.get(key);
+        if (!hash) return 0;
+        let count = 0;
+        fields.forEach((field) => {
+          if (hash.delete(field)) count++;
+        });
+        return count;
+      },
+      hmget: async (key: string, ...fields: string[]) => {
+        const hash = this.hashStore.get(key);
+        return fields.map((field) => hash?.get(field) ?? null);
+      },
+      hexists: async (key: string, field: string) => (this.hashStore.get(key)?.has(field) ? 1 : 0),
+    };
   }
 
   async set(key: string, value: any, ttl?: number): Promise<boolean> {

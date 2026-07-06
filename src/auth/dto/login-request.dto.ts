@@ -1,4 +1,4 @@
-﻿import { IsNotEmpty } from "class-validator";
+import { IsNotEmpty, IsOptional } from "class-validator";
 import { ApiProperty } from "@nestjs/swagger";
 
 /**
@@ -23,21 +23,19 @@ export class LoginRequestDto {
   })
   password: string;
 
-  @IsNotEmpty({
-    message: "验证码不能为空",
-  })
+  @IsOptional()
   @ApiProperty({
     example: "9099",
     description: "验证码",
+    required: false,
   })
-  captchaCode: string;
+  captchaCode?: string;
 
-  @IsNotEmpty({
-    message: "验证码ID为空",
-  })
+  @IsOptional()
   @ApiProperty({
     example: "998899",
     description: "验证码ID",
+    required: false,
   })
-  captchaId: string;
+  captchaId?: string;
 }

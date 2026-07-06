@@ -69,6 +69,10 @@ const envPath = `.env.${process.env.NODE_ENV || "dev"}`;
               port: config.getOrThrow<number>("redis.port"),
               db: config.get<number>("redis.db") || 0,
               password: config.get<string>("redis.password"),
+              lazyConnect: process.env.REDIS_DISABLED === "true",
+              enableOfflineQueue: process.env.REDIS_DISABLED !== "true",
+              maxRetriesPerRequest: process.env.REDIS_DISABLED === "true" ? 1 : undefined,
+              retryStrategy: process.env.REDIS_DISABLED === "true" ? null : undefined,
             },
           ],
         };
