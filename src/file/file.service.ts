@@ -319,7 +319,12 @@ export class FileService {
       throw new Error("file buffer is empty");
     }
     await fs.promises.writeFile(fullPath, content);
-    return { name: originalName, url: `/${objectName}` };
+    const port = process.env.APP_PORT || process.env.SERVER_PORT || "8000";
+    const publicBaseUrl = (process.env.APP_PUBLIC_URL || `http://localhost:${port}`).replace(
+      /\/+$/,
+      ""
+    );
+    return { name: originalName, url: `${publicBaseUrl}/uploads/${objectName}` };
   }
 
   async deleteFile(filePath?: string): Promise<boolean> {
@@ -344,7 +349,9 @@ export class FileService {
     // local
     try {
       const storageRoot = this.ossConf.local.storagePath;
-      const rel = filePath.startsWith("/") ? filePath.substring(1) : filePath;
+      const rel = filePath.startsWith("http")
+        ? new URL(filePath).pathname.replace(/^\/uploads\/?/, "")
+        : filePath.replace(/^\/uploads\/?/, "").replace(/^\/+/, "");
       const fullPath = path.isAbsolute(filePath) ? filePath : path.join(storageRoot, rel);
       await fs.promises.unlink(fullPath);
       return true;

@@ -9,6 +9,7 @@ import type { ValidationError } from "class-validator";
 import { BusinessException } from "./common/exceptions/business.exception";
 import { ErrorCode } from "./common/enums/error-code.enum";
 import { Logger } from "@nestjs/common";
+import * as path from "path";
 
 async function bootstrap() {
   const logger = new Logger("Bootstrap");
@@ -20,6 +21,13 @@ async function bootstrap() {
 
   const app = await NestFactory.create(AppModule);
   const configService = app.get(ConfigService);
+
+  const localStoragePath = configService.get<string>("oss.local.storagePath");
+  if (localStoragePath) {
+    (app as any).useStaticAssets(path.resolve(localStoragePath), {
+      prefix: "/uploads/",
+    });
+  }
 
   // 全局前缀
   app.setGlobalPrefix("/api/v1");
