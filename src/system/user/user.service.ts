@@ -741,12 +741,23 @@ export class UserService {
     return !persisted?.email;
   }
 
-  async listUserOptions() {
-    const users = await this.userRepository.find({
-      where: { status: 1, isDeleted: 0 },
-      select: ["id", "nickname", "username"],
-      order: { id: "ASC" },
-    });
+  async listUserOptions(roleCode?: string) {
+    const queryBuilder = this.userRepository
+      .createQueryBuilder("user")
+      .select(["user.id", "user.nickname", "user.username"])
+      .where("user.status = :status", { status: 1 })
+      .andWhere("user.isDeleted = :isDeleted", { isDeleted: 0 });
+
+    if (roleCode) {
+      queryBuilder
+        .innerJoin("sys_user_role", "userRole", "userRole.user_id = user.id")
+        .innerJoin("sys_role", "role", "role.id = userRole.role_id")
+        .andWhere("role.code = :roleCode", { roleCode })
+        .andWhere("role.status = :roleStatus", { roleStatus: 1 })
+        .andWhere("role.is_deleted = :roleDeleted", { roleDeleted: 0 });
+    }
+
+    const users = await queryBuilder.orderBy("user.id", "ASC").getMany();
 
     return users.map((u) => ({
       label: u.nickname?.trim() || u.username,

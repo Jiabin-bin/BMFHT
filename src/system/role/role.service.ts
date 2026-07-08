@@ -240,12 +240,17 @@ export class RoleService {
   /**
    * 角色下拉列表
    */
-  async getRoleOptions() {
+  async getRoleOptions(roleCodes?: string) {
     const reservedCodes = [ROOT_ROLE_CODE];
+    const codeList = (roleCodes || "")
+      .split(",")
+      .map((code) => code.trim())
+      .filter(Boolean);
     const roles = await this.roleRepository
       .createQueryBuilder("role")
       .where("role.isDeleted = :isDeleted", { isDeleted: 0 })
       .andWhere("role.code NOT IN (:...reservedCodes)", { reservedCodes })
+      .andWhere(codeList.length ? "role.code IN (:...codeList)" : "1 = 1", { codeList })
       .orderBy("role.sort", "ASC")
       .getMany();
 

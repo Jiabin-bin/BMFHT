@@ -69,6 +69,7 @@ CREATE TABLE `sys_dict` (
 INSERT INTO `sys_dict` VALUES (1, 'gender', '性别', 1, NULL, now() , 1,now(), 1,0);
 INSERT INTO `sys_dict` VALUES (2, 'notice_type', '通知类型', 1, NULL, now(), 1,now(), 1,0);
 INSERT INTO `sys_dict` VALUES (3, 'notice_level', '通知级别', 1, NULL, now(), 1,now(), 1,0);
+INSERT INTO `sys_dict` VALUES (20, 'project_stage', '开发阶段', 1, NULL, now(), 1, now(), 1, 0);
 
 
 -- ----------------------------
@@ -106,6 +107,11 @@ INSERT INTO `sys_dict_item` VALUES (9, 'notice_type', '99', '其他', 'info', 1,
 INSERT INTO `sys_dict_item` VALUES (10, 'notice_level', 'L', '低', 'info', 1, 1, '', now(), 1,now(),1);
 INSERT INTO `sys_dict_item` VALUES (11, 'notice_level', 'M', '中', 'warning', 1, 2, '', now(), 1,now(),1);
 INSERT INTO `sys_dict_item` VALUES (12, 'notice_level', 'H', '高', 'danger', 1, 3, '', now(), 1,now(),1);
+INSERT INTO `sys_dict_item` VALUES (2001, 'project_stage', 'init', '立项', 'primary', 1, 1, NULL, now(), 1, now(), 1);
+INSERT INTO `sys_dict_item` VALUES (2002, 'project_stage', 'review', '评审', 'warning', 1, 2, NULL, now(), 1, now(), 1);
+INSERT INTO `sys_dict_item` VALUES (2003, 'project_stage', 'develop', '开发', 'success', 1, 3, NULL, now(), 1, now(), 1);
+INSERT INTO `sys_dict_item` VALUES (2004, 'project_stage', 'accept', '验收', 'info', 1, 4, NULL, now(), 1, now(), 1);
+INSERT INTO `sys_dict_item` VALUES (2005, 'project_stage', 'deliver', '交付', 'success', 1, 5, NULL, now(), 1, now(), 1);
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -139,6 +145,12 @@ CREATE TABLE `sys_menu`  (
 -- ----------------------------
 -- 顶级目录（1-9）：系统/代码生成/文档/接口文档/组件/演示/多级/路由
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (1, 0, '0', '系统管理', 'C', '', '/system', 'Layout', NULL, NULL, NULL, 1, 1, 'system', '/system/user', now(), now(), NULL);
+INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (3000, 0, '0', '项目管理', 'C', 'Project', '/project', 'Layout', NULL, 1, 0, 1, 0, 'file', '/project/list', now(), now(), NULL);
+INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (3001, 3000, '0,3000', '项目列表', 'M', 'ProjectList', 'list', 'project/index', NULL, 0, 1, 1, 1, 'file', NULL, now(), now(), NULL);
+INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (3002, 3001, '0,3000,3001', '项目查询', 'B', NULL, '', NULL, 'project:list', 0, 0, 1, 1, '', NULL, now(), now(), NULL);
+INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (3003, 3001, '0,3000,3001', '项目新增', 'B', NULL, '', NULL, 'project:create', 0, 0, 1, 2, '', NULL, now(), now(), NULL);
+INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (3004, 3001, '0,3000,3001', '项目编辑', 'B', NULL, '', NULL, 'project:update', 0, 0, 1, 3, '', NULL, now(), now(), NULL);
+INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (3005, 3001, '0,3000,3001', '项目删除', 'B', NULL, '', NULL, 'project:delete', 0, 0, 1, 4, '', NULL, now(), now(), NULL);
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (2, 0, '0', '代码生成', 'C', '', '/codegen', 'Layout', NULL, NULL, NULL, 1, 2, 'code', '/codegen/index', now(), now(), NULL);
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (4, 0, '0', '平台文档', 'C', '', '/doc', 'Layout', NULL, NULL, NULL, 1, 4, 'document', '', now(), now(), NULL);
 INSERT INTO `sys_menu` (`id`, `parent_id`, `tree_path`, `name`, `type`, `route_name`, `route_path`, `component`, `perm`, `always_show`, `keep_alive`, `visible`, `sort`, `icon`, `redirect`, `create_time`, `update_time`, `params`) VALUES (5, 0, '0', '接口文档', 'C', '', '/api', 'Layout', NULL, NULL, NULL, 1, 5, 'api', '', now(), now(), NULL);
@@ -277,6 +289,9 @@ INSERT INTO `sys_role` VALUES (5, '部门成员', 'DEPT_MEMBER', 5, 1, 3, NULL, 
 INSERT INTO `sys_role` VALUES (6, '普通员工', 'EMPLOYEE', 6, 1, 4, NULL, now(), NULL, now(), 0);
 INSERT INTO `sys_role` VALUES (7, '自定义权限用户', 'CUSTOM_USER', 7, 1, 5, NULL, now(), NULL, now(), 0);
 
+INSERT INTO `sys_role` VALUES (20, '产品经理', 'PRODUCT_MANAGER', 20, 1, 1, 2, now(), 2, now(), 0);
+INSERT INTO `sys_role` VALUES (21, '开发人员', 'DEVELOPER', 21, 1, 1, 2, now(), 2, now(), 0);
+
 -- ----------------------------
 -- Table structure for sys_role_menu
 -- ----------------------------
@@ -307,6 +322,8 @@ INSERT IGNORE INTO `sys_role_dept` VALUES (7, 2);
 -- 系统管理员角色菜单权限（role_id=2）
 -- 顶级目录
 INSERT INTO `sys_role_menu` VALUES (2, 1), (2, 2), (2, 4), (2, 5), (2, 6), (2, 7), (2, 8), (2, 9);
+INSERT INTO `sys_role_menu` VALUES (2, 3000), (2, 3001);
+INSERT INTO `sys_role_menu` VALUES (2, 3002), (2, 3003), (2, 3004), (2, 3005);
 -- 系统管理
 INSERT INTO `sys_role_menu` VALUES (2, 210), (2, 2101), (2, 2102), (2, 2103), (2, 2104), (2, 2105), (2, 2106), (2, 2107);
 INSERT INTO `sys_role_menu` VALUES (2, 220), (2, 2201), (2, 2202), (2, 2203), (2, 2204), (2, 2205);
@@ -401,6 +418,30 @@ INSERT IGNORE INTO `sys_user_role` VALUES (5, 5);
 INSERT IGNORE INTO `sys_user_role` VALUES (6, 6);
 INSERT IGNORE INTO `sys_user_role` VALUES (7, 7);
 
+
+-- ----------------------------
+-- Table structure for bmf_project
+-- ----------------------------
+DROP TABLE IF EXISTS `bmf_project`;
+CREATE TABLE `bmf_project` (
+    `id` bigint NOT NULL AUTO_INCREMENT,
+    `name` varchar(100) NOT NULL COMMENT '项目名称',
+    `location` varchar(255) NOT NULL COMMENT '地点',
+    `product_manager_ids` text COMMENT '产品经理用户ID集合',
+    `developer_ids` text COMMENT '开发人员用户ID集合',
+    `stage` varchar(30) NOT NULL COMMENT '开发阶段，关联字典 project_stage',
+    `description` text COMMENT '简介',
+    `documents` json DEFAULT NULL COMMENT '文档文件列表',
+    `code_files` json DEFAULT NULL COMMENT '代码文件列表',
+    `create_by` bigint DEFAULT NULL COMMENT '创建人ID',
+    `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+    `update_by` bigint DEFAULT NULL COMMENT '修改人ID',
+    `update_time` datetime DEFAULT NULL COMMENT '更新时间',
+    `is_deleted` tinyint NOT NULL DEFAULT 0 COMMENT '逻辑删除标识(0-未删除 1-已删除)',
+    PRIMARY KEY (`id`),
+    KEY `idx_project_stage` (`stage`),
+    KEY `idx_project_deleted` (`is_deleted`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='项目管理';
 
 -- ----------------------------
 -- Table structure for sys_log

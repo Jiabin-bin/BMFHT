@@ -27,8 +27,8 @@ export class RoleController {
 
   @ApiOperation({ summary: "角色下拉列表" })
   @Get("options")
-  async getRoleOptions() {
-    return await this.rolesService.getRoleOptions();
+  async getRoleOptions(@Query("roleCodes") roleCodes?: string) {
+    return await this.rolesService.getRoleOptions(roleCodes);
   }
 
   @ApiOperation({ summary: "角色分页列表" })

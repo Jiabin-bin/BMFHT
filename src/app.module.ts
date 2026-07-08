@@ -24,6 +24,7 @@ import { CodegenModule } from "./codegen/codegen.module";
 import { FileModule } from "./file/file.module";
 import { LogModule } from "./system/log/log.module";
 import { NoticeModule } from "./system/notice/notice.module";
+import { ProjectModule } from "./project/project.module";
 
 import { LoggerMiddleware } from "./common/middleware/logger.middleware";
 import { RequestContextMiddleware } from "./common/middleware/request-context.middleware";
@@ -110,6 +111,7 @@ const envPath = `.env.${process.env.NODE_ENV || "dev"}`;
     CodegenModule,
     LogModule,
     NoticeModule,
+    ProjectModule,
   ],
   controllers: [],
   providers: [

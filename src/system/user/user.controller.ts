@@ -149,8 +149,8 @@ export class UserController {
 
   @ApiOperation({ summary: "获取用户下拉选项" })
   @Get("options")
-  async listUserOptions() {
-    return await this.userService.listUserOptions();
+  async listUserOptions(@Query("roleCode") roleCode?: string) {
+    return await this.userService.listUserOptions(roleCode);
   }
 
   @ApiOperation({ summary: "新增用户" })
