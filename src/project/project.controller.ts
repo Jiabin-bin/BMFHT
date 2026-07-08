@@ -4,7 +4,7 @@ import { CurrentUser } from "@/common/decorators/current-user.decorator";
 import { Permissions } from "@/common/decorators/auth.decorator";
 import { ProjectService } from "./project.service";
 import { ProjectQueryDto } from "./dto/project-query.dto";
-import { CreateProjectDto, UpdateProjectDto } from "./dto/project-form.dto";
+import { CreateProjectDto, InspectCodeFileDto, UpdateProjectDto } from "./dto/project-form.dto";
 
 @ApiTags("项目管理")
 @Controller("projects")
@@ -46,6 +46,16 @@ export class ProjectController {
   ) {
     await this.projectService.updateProject(id, { ...formData, updateBy: currentUserId });
     return { success: true };
+  }
+
+  @ApiOperation({ summary: "读取本机代码包信息" })
+  @Post("code-files/inspect")
+  @Permissions("project:create", "project:update")
+  async inspectCodeFile(
+    @CurrentUser("userId") currentUserId: string,
+    @Body() formData: InspectCodeFileDto
+  ) {
+    return await this.projectService.inspectCodeFile({ ...formData, currentUserId });
   }
 
   @ApiOperation({ summary: "删除项目" })

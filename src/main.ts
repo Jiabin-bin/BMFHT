@@ -26,6 +26,11 @@ async function bootstrap() {
   if (localStoragePath) {
     (app as any).useStaticAssets(path.resolve(localStoragePath), {
       prefix: "/uploads/",
+      setHeaders: (res) => {
+        res.setHeader("Access-Control-Allow-Origin", "*");
+        res.setHeader("Access-Control-Allow-Methods", "GET,HEAD,OPTIONS");
+        res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+      },
     });
   }
 

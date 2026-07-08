@@ -432,6 +432,7 @@ CREATE TABLE `bmf_project` (
     `stage` varchar(30) NOT NULL COMMENT '开发阶段，关联字典 project_stage',
     `description` text COMMENT '简介',
     `documents` json DEFAULT NULL COMMENT '文档文件列表',
+    `image_urls` json DEFAULT NULL COMMENT '项目图片列表',
     `code_files` json DEFAULT NULL COMMENT '代码文件列表',
     `create_by` bigint DEFAULT NULL COMMENT '创建人ID',
     `create_time` datetime DEFAULT NULL COMMENT '创建时间',

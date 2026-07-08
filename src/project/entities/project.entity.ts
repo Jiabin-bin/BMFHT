@@ -24,6 +24,20 @@ export class Project extends BaseEntity {
   @Column({ type: "json", nullable: true, comment: "文档文件列表" })
   documents?: Array<{ name: string; url: string }> | null;
 
+  @Column({ name: "image_urls", type: "json", nullable: true, comment: "项目图片列表" })
+  imageUrls?: string[] | null;
+
   @Column({ name: "code_files", type: "json", nullable: true, comment: "代码文件列表" })
-  codeFiles?: Array<{ name: string; url: string }> | null;
+  codeFiles?: Array<{
+    name: string;
+    size: number;
+    type: string;
+    kind: string;
+    fileCount: number;
+    localPath: string;
+    uploadTime: string;
+    projectId: string;
+    uploadBy: string;
+    remark?: string;
+  }> | null;
 }
