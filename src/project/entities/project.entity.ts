@@ -22,7 +22,7 @@ export class Project extends BaseEntity {
   description?: string | null;
 
   @Column({ type: "json", nullable: true, comment: "文档文件列表" })
-  documents?: Array<{ name: string; url: string }> | null;
+  documents?: Array<{ name: string; url: string; stage?: string }> | null;
 
   @Column({ name: "image_urls", type: "json", nullable: true, comment: "项目图片列表" })
   imageUrls?: string[] | null;

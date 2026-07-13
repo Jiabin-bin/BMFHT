@@ -7,6 +7,10 @@ export class ProjectFileDto {
 
   @IsString()
   url: string;
+
+  @IsOptional()
+  @IsString()
+  stage?: string;
 }
 
 export class ProjectCodeFileDto {
@@ -97,7 +101,8 @@ function normalizeFiles(value: unknown): ProjectFileDto[] {
       const record = item as Record<string, unknown>;
       const name = typeof record.name === "string" ? record.name : "";
       const url = typeof record.url === "string" ? record.url : "";
-      return name && url ? { name, url } : null;
+      const stage = typeof record.stage === "string" ? record.stage : "";
+      return name && url ? { name, url, stage } : null;
     })
     .filter((item): item is ProjectFileDto => Boolean(item));
 }
