@@ -61,6 +61,7 @@ export class ProjectService {
       developerIds: this.normalizeIds(form.developerIds),
       stage: form.stage,
       description: form.description || null,
+      ...this.pickDeclarationFields(form),
       documents: form.documents || [],
       imageUrls: form.imageUrls || [],
       codeFiles: form.codeFiles || [],
@@ -91,6 +92,20 @@ export class ProjectService {
       developerIds: this.parseIds(project.developerIds),
       stage: project.stage,
       description: project.description || "",
+      declarationUnitId: project.declarationUnitId || "",
+      declarationUnitName: project.declarationUnitName || "",
+      cooperationUnits: project.cooperationUnits || "",
+      unitContactPerson: project.unitContactPerson || "",
+      ipType: project.ipType || "",
+      declarationStatus: project.declarationStatus || "",
+      declarationCompleted: Boolean(project.declarationCompleted),
+      acceptanceNo: project.acceptanceNo || "",
+      certificateNo: project.certificateNo || "",
+      submitDate: project.submitDate || "",
+      completeDate: project.completeDate || "",
+      internalHandler: project.internalHandler || "",
+      feeUnit: project.feeUnit || "",
+      declarationRemark: project.declarationRemark || "",
       documents: project.documents || [],
       imageUrls: project.imageUrls || [],
       codeFiles: project.codeFiles || [],
@@ -110,6 +125,7 @@ export class ProjectService {
       developerIds: this.normalizeIds(form.developerIds),
       stage: form.stage,
       description: form.description || null,
+      ...this.pickDeclarationFields(form),
       documents: form.documents || [],
       imageUrls: form.imageUrls || [],
       codeFiles: this.normalizeCodeFileProjectInfo(form.codeFiles, project.id, form.updateBy),
@@ -202,6 +218,25 @@ export class ProjectService {
       .split(",")
       .map((id) => id.trim())
       .filter(Boolean);
+  }
+
+  private pickDeclarationFields(form: CreateProjectDto) {
+    return {
+      declarationUnitId: form.declarationUnitId || null,
+      declarationUnitName: form.declarationUnitName || null,
+      cooperationUnits: form.cooperationUnits || null,
+      unitContactPerson: form.unitContactPerson || null,
+      ipType: form.ipType || null,
+      declarationStatus: form.declarationStatus || null,
+      declarationCompleted: form.declarationCompleted ? 1 : 0,
+      acceptanceNo: form.acceptanceNo || null,
+      certificateNo: form.certificateNo || null,
+      submitDate: form.submitDate || null,
+      completeDate: form.completeDate || null,
+      internalHandler: form.internalHandler || null,
+      feeUnit: form.feeUnit || null,
+      declarationRemark: form.declarationRemark || null,
+    };
   }
 
   private normalizeCodeFileProjectInfo(

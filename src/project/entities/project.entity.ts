@@ -21,6 +21,48 @@ export class Project extends BaseEntity {
   @Column({ type: "text", nullable: true, comment: "简介" })
   description?: string | null;
 
+  @Column({ name: "declaration_unit_id", length: 100, nullable: true, comment: "申报归属单位ID" })
+  declarationUnitId?: string | null;
+
+  @Column({ name: "declaration_unit_name", length: 255, nullable: true, comment: "申报归属单位全称" })
+  declarationUnitName?: string | null;
+
+  @Column({ name: "cooperation_units", type: "text", nullable: true, comment: "合作协作单位" })
+  cooperationUnits?: string | null;
+
+  @Column({ name: "unit_contact_person", length: 255, nullable: true, comment: "单位对接经办人" })
+  unitContactPerson?: string | null;
+
+  @Column({ name: "ip_type", length: 50, nullable: true, comment: "知识产权类型" })
+  ipType?: string | null;
+
+  @Column({ name: "declaration_status", length: 50, nullable: true, comment: "申报状态" })
+  declarationStatus?: string | null;
+
+  @Column({ name: "declaration_completed", type: "tinyint", default: 0, comment: "申报完成标记" })
+  declarationCompleted?: number;
+
+  @Column({ name: "acceptance_no", length: 100, nullable: true, comment: "申报受理号" })
+  acceptanceNo?: string | null;
+
+  @Column({ name: "certificate_no", length: 100, nullable: true, comment: "证书编号/授权号" })
+  certificateNo?: string | null;
+
+  @Column({ name: "submit_date", type: "date", nullable: true, comment: "申报提交日期" })
+  submitDate?: string | null;
+
+  @Column({ name: "complete_date", type: "date", nullable: true, comment: "办结完成日期" })
+  completeDate?: string | null;
+
+  @Column({ name: "internal_handler", length: 100, nullable: true, comment: "申报承办人（内部）" })
+  internalHandler?: string | null;
+
+  @Column({ name: "fee_unit", length: 255, nullable: true, comment: "申报费用归属单位" })
+  feeUnit?: string | null;
+
+  @Column({ name: "declaration_remark", type: "text", nullable: true, comment: "申报备注" })
+  declarationRemark?: string | null;
+
   @Column({ type: "json", nullable: true, comment: "文档文件列表" })
   documents?: Array<{ name: string; url: string; stage?: string }> | null;
 

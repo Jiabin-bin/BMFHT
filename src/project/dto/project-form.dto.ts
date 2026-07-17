@@ -1,5 +1,5 @@
 import { Transform } from "class-transformer";
-import { IsArray, IsNumber, IsOptional, IsString } from "class-validator";
+import { IsArray, IsBoolean, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class ProjectFileDto {
   @IsString()
@@ -74,6 +74,62 @@ export class CreateProjectDto {
   @IsOptional()
   @IsString()
   description?: string;
+
+  @IsOptional()
+  @IsString()
+  declarationUnitId?: string;
+
+  @IsOptional()
+  @IsString()
+  declarationUnitName?: string;
+
+  @IsOptional()
+  @IsString()
+  cooperationUnits?: string;
+
+  @IsOptional()
+  @IsString()
+  unitContactPerson?: string;
+
+  @IsOptional()
+  @IsString()
+  ipType?: string;
+
+  @IsOptional()
+  @IsString()
+  declarationStatus?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  declarationCompleted?: boolean;
+
+  @IsOptional()
+  @IsString()
+  acceptanceNo?: string;
+
+  @IsOptional()
+  @IsString()
+  certificateNo?: string;
+
+  @IsOptional()
+  @IsString()
+  submitDate?: string;
+
+  @IsOptional()
+  @IsString()
+  completeDate?: string;
+
+  @IsOptional()
+  @IsString()
+  internalHandler?: string;
+
+  @IsOptional()
+  @IsString()
+  feeUnit?: string;
+
+  @IsOptional()
+  @IsString()
+  declarationRemark?: string;
 
   @IsOptional()
   @IsArray()
